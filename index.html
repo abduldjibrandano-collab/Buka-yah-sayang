@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play Bucin</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at top,#ffd6e7 0%,#ffc0cb 35%,#ffb6c1 65%,#ff8fb1 100%);
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle,#ffffff55 2px,transparent 3px),
+        radial-gradient(circle,#ff69b455 1px,transparent 2px);
+    background-size:80px 80px,120px 120px;
+    animation:twinkle 8s linear infinite;
+    pointer-events:none;
+}
+
+
+
+@keyframes twinkle{
+    from{transform:translateY(0);}
+    to{transform:translateY(-80px);}
+}
+
+#play{
+padding:18px 45px;
+font-size:24px;
+border:none;
+border-radius:50px;
+background:#ff8fb1;
+color:#fff;
+cursor:pointer;
+box-shadow:0 0 20px #ff69b455;
+}
+
+#video{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+background:
+radial-gradient(circle at 15% 20%, rgba(255,255,255,.8), transparent 30%),
+radial-gradient(circle at 85% 30%, rgba(255,182,193,.5), transparent 30%),
+radial-gradient(circle at 50% 80%, rgba(255,255,255,.4), transparent 35%),
+linear-gradient(135deg,#fff6fb,#ffe3f1,#ffd3e8,#ffbfdc);
+}
+
+.video-box{
+position:relative;
+padding:10px;
+background:linear-gradient(120deg,#ff8fb1,#ffd6e7,#ffffff);
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,105,180,.6);
+}
+
+.video-box video{
+width:75vw;
+max-width:600px;
+max-height:320px;
+aspect-ratio:9/16;
+object-fit:cover;
+border-radius:10px;
+display:block;
+}
+
+.video-box::before{
+content:"🌸";
+position:absolute;
+top:-15px;
+left:-15px;
+font-size:32px;
+filter:drop-shadow(0 0 10px #ff69b4)
+       drop-shadow(0 0 20px #ffd6e7);
+animation:love 2s infinite;
+}
+
+.video-box::after{
+content:"✨";
+position:absolute;
+bottom:-15px;
+right:-15px;
+font-size:28px;
+filter:drop-shadow(0 0 10px #fff)
+       drop-shadow(0 0 20px #ffb6d9);
+animation:love 2s infinite alternate;
+}
+
+@keyframes love{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+/* ===== LOVE BERKILAU ===== */
+
+.sparkle{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:999;
+}
+
+.sparkle span{
+position:absolute;
+font-size:18px;
+color:#fff;
+text-shadow:
+0 0 8px #fff,
+0 0 15px #ff8fd3,
+0 0 25px #ff69b4;
+animation:loveFloat linear infinite;
+opacity:0;
+}
+
+@keyframes loveFloat{
+0%{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+80%{
+opacity:1;
+}
+100%{
+transform:translateY(-20vh) scale(1.4);
+opacity:0;
+}
+}
+
+setInterval(hitungLamaJadian, 1000);
+hitungLamaJadian();
+
+/* Bintang Berkilau */
+.star{
+position:absolute;
+width:4px;
+height:4px;
+background:#fff;
+border-radius:50%;
+box-shadow:
+0 0 8px #fff,
+0 0 18px #ffd6e7,
+0 0 30px #ff69b4;
+animation:blink 2s infinite;
+}
+
+@keyframes blink{
+0%,100%{
+opacity:.2;
+transform:scale(.5);
+}
+50%{
+opacity:1;
+transform:scale(1.8);
+}
+}
+
+
+</style>
+</head>
+
+<body>
+    
+<div class="sparkle" id="sparkle"></div>
+
+<button id="play">▶ PLAY ❤</button>
+
+<div id="video">
+    <div class="video-box">
+        <video id="myVideo" autoplay playsinline>
+            <source src="vidio.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<script>
+const play = document.getElementById("play");
+const video = document.getElementById("video");
+const myVideo = document.getElementById("myVideo");
+
+
+
+play.onclick = function () {
+    play.style.display = "none";
+    video.style.display = "flex";
+    myVideo.play();
+
+    setInterval(createLove,300);
+    setInterval(createStar,150);
+};
+const sparkle = document.getElementById("sparkle");
+
+function createLove(){
+    const love = document.createElement("span");
+    love.innerHTML = Math.random() > 0.5 ? "❤" : "♡";
+
+    love.style.left = Math.random() * 100 + "vw";
+    love.style.animationDuration = (4 + Math.random() * 4) + "s";
+    love.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    sparkle.appendChild(love);
+
+    setTimeout(()=>{
+        love.remove();
+    },8000);
+}
+
+function createStar(){
+    const star = document.createElement("div");
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+
+    sparkle.appendChild(star);
+
+    setTimeout(()=>{
+        star.remove();
+    },3000);
+}
+</script>
+
+
+</body>
+
+
+
+</html>
